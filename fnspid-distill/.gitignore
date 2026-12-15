@@ -1,0 +1,4 @@
+data/raw/
+data/processed/candidates.csv.gz
+.venv/
+__pycache__/

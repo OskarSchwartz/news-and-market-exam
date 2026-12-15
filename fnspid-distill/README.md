@@ -1,0 +1,53 @@
+# Distilling LLM news sentiment into a small model (FNSPID)
+
+Exam project, DS821/DSK822 News and Market Sentiment Analytics, data source C, idea "Distillation".
+
+**Question:** Can a small, fast model trained on LLM labels match the LLM (and beat FinBERT) on
+headline sentiment, and does any of them predict next-day returns?
+
+## Setup
+
+```bash
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Download from https://huggingface.co/datasets/Zihan1004/FNSPID into `data/raw/`:
+
+- `Stock_news/All_external.csv` (5.7 GB)
+- `Stock_price/full_history.zip` (0.6 GB), unzipped to `data/raw/full_history/`
+
+Only `All_external.csv` is needed: the sample is 2015-2019, so the 23 GB 2020-2023 file is never opened.
+
+## Pipeline
+
+| Step | Script | Output |
+|---|---|---|
+| 1 | `src/01_sample_headlines.py` | `data/processed/sample_all.csv` (3,000 train + 300 test headlines) |
+| 2 | `src/02_make_labelling_sheet.py` | `data/processed/hand_labels_test.xlsx` (you fill in the labels) |
+| 3 | `src/03_label_with_llm.py` (`--trial 50`, then `--full`; needs [Ollama](https://ollama.com) and `ollama pull qwen3:8b`) | `data/processed/llm_labels.csv`, `llm_run_info.json` |
+| 4 | FinBERT + small model *(days 2-3)* | |
+| 5 | Next-day return regressions *(day 4)* | |
+
+Run scripts from the `src/` folder, for example `cd src && python 01_sample_headlines.py`.
+All settings (years, sample sizes, seed) are in `src/config.py`.
+
+## Sampling design (text for the data section of the paper)
+
+- **Period 2015-2019.** Five full years in one file, before COVID-19's extreme volatility
+  and away from the mid-2020 switch between FNSPID's two news files.
+- **Only tickers with price data**, so every headline can later be matched to a return.
+- **Only company-specific headlines.** Headlines filed under more than one ticker (e.g.
+  "Benzinga's Top Upgrades") are dropped, because they have no single company to judge them for.
+- **Exact duplicate headlines removed.** The earliest copy is kept. Duplicates would leak between train and test.
+- **Stratified by year** in proportion to news volume, with a fixed seed (42) so it is reproducible.
+- **3,000 train headlines** are enough to train a TF-IDF or small transformer classifier, and
+  LLM labelling them costs only a few dollars at most. **300 test headlines** are labelled by
+  hand; with 300 items a 95 % confidence interval on accuracy is about ±5 percentage points.
+- **Test set labelled blind:** the sheet shows only the headline and ticker, with no date,
+  no prices and no model labels.
+
+## Use of generative AI
+
+Code scaffolding was written with Claude (Anthropic) and checked and run by the author.
+*(Expand this in the paper as SDU requires.)*
