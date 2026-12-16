@@ -30,3 +30,8 @@ LLM_OPTIONS = {"temperature": 0, "seed": SEED, "num_ctx": 2048, "num_predict": 5
 LLM_TRIAL_XLSX = OUT_DIR / "llm_trial.xlsx"       # trial on training headlines, checked by hand
 LLM_LABELS_CSV = OUT_DIR / "llm_labels.csv"       # one label per headline, with timing
 LLM_INFO_JSON = OUT_DIR / "llm_run_info.json"     # exact model version, settings and prompt
+
+# --- Small model trained on the LLM labels (step 4) ---
+SMALL_MODEL_FILE = OUT_DIR / "small_model.joblib"           # the trained model
+SMALL_LABELS_CSV = OUT_DIR / "small_model_labels.csv"       # its labels for the 300 test headlines
+SMALL_INFO_JSON = OUT_DIR / "small_model_info.json"         # chosen settings, training scores, speed

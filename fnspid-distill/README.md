@@ -26,7 +26,8 @@ Only `All_external.csv` is needed: the sample is 2015-2019, so the 23 GB 2020-20
 | 1 | `src/01_sample_headlines.py` | `data/processed/sample_all.csv` (3,000 train + 300 test headlines) |
 | 2 | `src/02_make_labelling_sheet.py` | `data/processed/hand_labels_test.xlsx` (you fill in the labels) |
 | 3 | `src/03_label_with_llm.py` (`--trial 50`, then `--full`; needs [Ollama](https://ollama.com) and `ollama pull qwen3:8b`) | `data/processed/llm_labels.csv`, `llm_run_info.json` |
-| 4 | FinBERT + small model *(days 2-3)* | |
+| 4a | `src/04_train_small_model.py` (TF-IDF + logistic regression, trained on the LLM labels) | `small_model.joblib`, `small_model_labels.csv`, `small_model_info.json` in `data/processed/` |
+| 4b | FinBERT, and scoring of all models against the hand labels *(to do)* | |
 | 5 | Next-day return regressions *(day 4)* | |
 
 Run scripts from the `src/` folder, for example `cd src && python 01_sample_headlines.py`.
