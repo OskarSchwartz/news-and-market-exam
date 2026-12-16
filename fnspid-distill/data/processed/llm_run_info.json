@@ -1,0 +1,12 @@
+{
+  "model": "qwen3:8b",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "ollama_version": "0.40.22",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 2048,
+    "num_predict": 50
+  },
+  "prompt": "You label the sentiment of financial news headlines for one specific stock.\n\nQuestion: If an investor held this stock, is the headline good, bad or neither for its price?\n\npositive: Good news for THIS ticker: earnings beat, upgrade, raised guidance, new contract, approval, buyback, listed as a \"stock to buy\", price reported as rising.\nnegative: Bad news for THIS ticker: earnings miss, downgrade, cut guidance, lawsuit, recall, investigation, layoffs from weakness, listed as a \"stock to avoid\", price reported as falling.\nneutral: No clear direction: factual notices (dividend declared as usual, conference call scheduled), questions (\"Is X a buy?\"), mixed news, or news mainly about another company.\n\nRules:\n- Judge only the headline. Do not use anything you know about what happened to the company.\n- If torn between neutral and a direction, choose neutral.\n- Headlines reporting a price move (\"X shares up 5%\") follow the reported move.\n- If this company is acquiring another company or business, choose neutral unless the headline itself says it is clearly good or bad news.\n\nAnswer with the label only."
+}
