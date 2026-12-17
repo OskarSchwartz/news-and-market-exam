@@ -1,0 +1,50 @@
+{
+  "n": 50,
+  "agreements": 46,
+  "agreement": 0.92,
+  "agreement_95ci": [
+    0.84,
+    0.98
+  ],
+  "kappa": 0.8547567175018156,
+  "kappa_95ci": [
+    0.6955743958124513,
+    0.966443515680211
+  ],
+  "label_order": [
+    "positive",
+    "neutral",
+    "negative"
+  ],
+  "confusion_rows_are_first_round": [
+    [
+      12,
+      1,
+      0
+    ],
+    [
+      2,
+      28,
+      1
+    ],
+    [
+      0,
+      0,
+      6
+    ]
+  ],
+  "model_accuracy_on_these_headlines": {
+    "Qwen3 8B": {
+      "first_round": 0.78,
+      "second_round": 0.74
+    },
+    "Small model": {
+      "first_round": 0.78,
+      "second_round": 0.7
+    },
+    "FinBERT": {
+      "first_round": 0.76,
+      "second_round": 0.76
+    }
+  }
+}

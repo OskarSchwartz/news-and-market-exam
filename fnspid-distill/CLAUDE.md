@@ -1,7 +1,7 @@
 # Project notes and handoff
 
 Notes for continuing this project on another computer or in a new AI session.
-Last updated 15 December 2026.
+Last updated 17 December 2026. Results and where they are stored: see RESULTS.md.
 
 ## The project
 - Exam in DS821/DSK822 News and Market Sentiment Analytics, data source C (FNSPID), idea "Distillation".
@@ -16,8 +16,9 @@ Last updated 15 December 2026.
 - Sample: 2015-2019, 3,000 training and 300 test headlines, seed 42.
 - Headlines filed under more than one ticker are dropped, so results cover company-specific news only.
 - Hand labels: one annotator (the student), labelled before seeing any model output.
-  Guidelines were drafted with AI. Counts: 153 neutral, 95 positive, 52 negative,
-  so always guessing neutral scores 51%. Report macro-F1 as well as accuracy.
+  Guidelines were drafted with AI. Counts: 151 neutral, 97 positive, 52 negative,
+  so always guessing neutral scores 50%. Two labels (h00137, h00186) were corrected to follow the
+  buyback guideline before any model labelled the test set. Report macro-F1 as well as accuracy.
 - LLM: Qwen3 8B through Ollama on the home PC. Chosen because it is free and the exact model can
   be kept and rerun. Fallback if the trial goes poorly: Claude.
 - Never use the 300 test headlines to choose a model or improve a prompt. Use training headlines.
@@ -32,18 +33,20 @@ Last updated 15 December 2026.
 - Some tickers are wrong: 2 of 25 headlines inspected were about another company.
 
 ## Limitations to discuss
-- One annotator. Plan: relabel 50 headlines after a day or two and report Cohen's kappa.
+- One annotator. 50 headlines were relabelled: 92% agreement, kappa 0.85 (see RESULTS.md).
 - Look-ahead bias: the LLM may have read later news about these companies.
 - Results concern one 8B open model, not LLMs in general. No paid model has been tested.
 
 ## Status
 - [x] Step 1: sample drawn
 - [x] Step 2: 300 test headlines labelled by hand
-- [ ] Step 3: `03_label_with_llm.py` is written. Run the trial, check it by hand, then do the full run
-- [ ] Step 4: FinBERT, TF-IDF + logistic regression, optionally DistilBERT
+- [x] Step 3: all 3,300 headlines labelled by Qwen. The prompt is final
+- [x] Step 4: TF-IDF + logistic regression, FinBERT, and scoring against the hand labels
 - [ ] Step 5: returns (needs `data/raw/full_history`; `candidates.csv.gz` is the pool for a larger test)
 - [ ] Paper
 
 ## Warnings
+- Do not change the hand labels or the prompt: the test results have been seen.
+- Ollama is in `D:\Ollama`, models in `D:\ollama-models`. C: is nearly full, so put price data on D:.
 - Do not rerun `02_make_labelling_sheet.py`: it overwrites the hand labels.
 - Do not rerun `01_sample_headlines.py`: the sample is final.

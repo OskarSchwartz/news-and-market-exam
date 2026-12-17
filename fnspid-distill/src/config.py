@@ -35,3 +35,20 @@ LLM_INFO_JSON = OUT_DIR / "llm_run_info.json"     # exact model version, setting
 SMALL_MODEL_FILE = OUT_DIR / "small_model.joblib"           # the trained model
 SMALL_LABELS_CSV = OUT_DIR / "small_model_labels.csv"       # its labels for the 300 test headlines
 SMALL_INFO_JSON = OUT_DIR / "small_model_info.json"         # chosen settings, training scores, speed
+
+# --- FinBERT (step 4b) ---
+FINBERT_MODEL = "ProsusAI/finbert"
+FINBERT_REVISION = "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031"   # exact version used
+FINBERT_LABELS_CSV = OUT_DIR / "finbert_labels.csv"         # its labels for all 3,300 headlines
+FINBERT_INFO_JSON = OUT_DIR / "finbert_info.json"           # exact model version and speed
+
+# --- Scoring against the hand labels (step 4c) ---
+SCORES_CSV = OUT_DIR / "scores_test.csv"                    # accuracy, macro-F1, speed per model
+SCORES_JSON = OUT_DIR / "scores_test_details.json"          # confusion matrices, pairwise tests
+PREDICTIONS_CSV = OUT_DIR / "test_predictions.csv"          # every label side by side, for reading errors
+N_BOOTSTRAP = 10_000
+
+# --- Relabelling check (how consistent are the hand labels?) ---
+RELABEL_XLSX = OUT_DIR / "relabel_50.xlsx"
+N_RELABEL = 50
+RELABEL_JSON = OUT_DIR / "relabel_agreement.json"

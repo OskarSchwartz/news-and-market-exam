@@ -1,0 +1,82 @@
+# Results so far
+
+Last updated 17 December 2026. Every number comes from the files listed at the bottom.
+
+## Accuracy against the 300 hand labels
+
+95% bootstrap intervals in brackets.
+
+| | Qwen3 8B | Small model | FinBERT | Always neutral |
+|---|---|---|---|---|
+| Accuracy | 75.0% [70.0, 79.7] | 70.3% [65.0, 75.3] | 68.3% [63.0, 73.3] | 50.3% |
+| Macro-F1 | 0.740 [0.686, 0.791] | 0.670 [0.609, 0.728] | 0.677 [0.618, 0.730] | 0.223 |
+| F1 positive | 0.683 | 0.618 | 0.629 | 0 |
+| F1 neutral | 0.781 | 0.763 | 0.713 | 0.670 |
+| F1 negative | 0.757 | 0.629 | 0.689 | 0 |
+| Opposite label (positive/negative mixed up) | 2 | 7 | 8 | 0 |
+
+## Are the differences real?
+
+| Pair | Accuracy difference | McNemar p | Macro-F1 difference [95% interval] |
+|---|---|---|---|
+| Qwen - small model | +4.7 points | 0.070 | +0.070 [0.015, 0.129] |
+| Qwen - FinBERT | +6.7 points | 0.042 | +0.063 [-0.004, 0.131] |
+| Small model - FinBERT | +2.0 points | 0.610 | -0.007 [-0.078, 0.064] |
+
+Qwen scores highest, but its lead is borderline: each comparison is significant on one measure
+and not on the other. P-values are not adjusted for making three comparisons. The small model and
+FinBERT cannot be told apart with 300 headlines, which does not prove that they are equally good.
+
+## Speed (milliseconds per headline, home PC with an RTX 4060)
+
+| | One at a time | In batches | Runs on |
+|---|---|---|---|
+| Qwen3 8B | 199 | not tested | graphics card |
+| FinBERT | 9.1 | 1.4 | graphics card |
+| FinBERT | 30 | 34 | processor |
+| Small model | 0.9 | 0.04 | processor |
+
+## Where the models go wrong
+
+- **Qwen is too cautious.** 39 of 97 positive and 13 of 52 negative headlines were called neutral.
+  The prompt's "if torn, choose neutral" rule may contribute. This was not tested.
+- **The small model cannot compare numbers.** 4 of its 7 opposite labels are earnings misses written
+  as "EPS $3.35 vs $3.54 Est.", which it calls positive. All numbers are replaced by "num".
+- **The small model mostly copies Qwen:** they agree on 81% of the test headlines (79% in
+  cross-validation on the training headlines).
+- **Some hand labels look inconsistent with the guidelines**, e.g. two raised guidances labelled
+  neutral (h00268, h00281). They were left unchanged because the model labels had been seen by then.
+- All three models disagree with the hand label on 30 headlines.
+
+## Label corrections
+
+h00137 and h00186 were changed from neutral to positive to follow the buyback guideline, before any
+model had labelled the test set. With the original labels, accuracy is 75.0% (Qwen), 69.7% (small
+model) and 69.0% (FinBERT), so the ranking is the same.
+
+## How consistent are the hand labels?
+
+The author labelled 50 randomly chosen test headlines a second time: 46 of 50 matched the first round
+(92% [84, 98], kappa 0.85 [0.70, 0.97]). All 4 changes were between neutral and a direction, never
+positive to negative. This measures consistency, not correctness. The file with the
+first labels was open in the editor in the background during the second round. The author
+did not consult it. The second round does not change
+any score above. Five headlines whose labels had been discussed were left out of the draw.
+
+## Prompt check (training headlines)
+
+First trial: 40 of 50 labels matched the author's (80%, kappa 0.68). One rule about acquisitions was
+then added. Second trial, same headlines: 42 of 50 (84%, kappa 0.74).
+
+## Where everything is stored (`data/processed/`)
+
+| File | Contents |
+|---|---|
+| `test_predictions.csv` | The 300 test headlines with the hand label and every model's label side by side |
+| `scores_test.csv` | All scores and speeds, one row per model |
+| `scores_test_details.json` | Confusion matrices and pairwise tests |
+| `llm_labels.csv`, `llm_run_info.json` | Qwen's 3,300 labels; model version, settings and prompt |
+| `small_model_labels.csv`, `small_model_info.json`, `small_model.joblib` | Its test labels; settings, training scores and top words; the model itself |
+| `finbert_labels.csv`, `finbert_info.json` | FinBERT's 3,300 labels; model version and speed |
+| `relabel_50.xlsx`, `relabel_agreement.json` | Second round of hand labels; agreement with the first |
+| `llm_trial_1.xlsx`, `llm_trial.xlsx` | First trial with the author's labels; second trial |
