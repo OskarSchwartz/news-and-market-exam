@@ -5,7 +5,9 @@ FinBERT sees only the headline. Unlike the LLM it cannot be told the ticker or t
 labelling guidelines, which is part of what "off the shelf" means in the comparison.
 
 Run:  python 05_label_with_finbert.py
+      python 05_label_with_finbert.py --extra   (extra sample for the returns test; no timing)
 """
+import argparse
 import json
 import time
 
@@ -45,13 +47,30 @@ def time_model(titles: list[str], tokenizer, model, device: str) -> dict[str, fl
     return out
 
 
+def label_extra(tokenizer, model) -> None:
+    """Label the extra sample with the same FinBERT version. Speed was measured in the main run."""
+    extra = pd.read_csv(C.EXTRA_CSV)
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    labels, probs = predict(extra["title"].tolist(), tokenizer, model.to(device), device, BATCH)
+    out = extra[["id"]].assign(label=labels, probability=[round(p, 4) for p in probs])
+    out.to_csv(C.FINBERT_LABELS_EXTRA_CSV, index=False)
+    print(out["label"].value_counts().to_string())
+    print(f"Saved {C.FINBERT_LABELS_EXTRA_CSV.name}")
+
+
 def main():
+    parser = argparse.ArgumentParser(description="Label headlines with FinBERT")
+    parser.add_argument("--extra", action="store_true", help="label the extra sample instead")
+    args = parser.parse_args()
     sample = pd.read_csv(C.SAMPLE_CSV)
     tokenizer = AutoTokenizer.from_pretrained(C.FINBERT_MODEL, revision=C.FINBERT_REVISION)
     model = AutoModelForSequenceClassification.from_pretrained(C.FINBERT_MODEL, revision=C.FINBERT_REVISION).eval()
     names = {name.lower() for name in model.config.id2label.values()}
     if names != set(C.LABELS):
         raise SystemExit(f"Unexpected FinBERT labels: {names}")
+    if args.extra:
+        label_extra(tokenizer, model)
+        return
 
     test_titles = sample.loc[sample["split"] == "test", "title"].tolist()
     speed = {"cpu": time_model(test_titles, tokenizer, model, "cpu")}

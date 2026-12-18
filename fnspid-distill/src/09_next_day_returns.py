@@ -17,7 +17,12 @@ Method, fixed before any result was seen
   prices are matched correctly.
 
 Run:  python 09_next_day_returns.py
+      python 09_next_day_returns.py --extra   (same method on the 20,000 extra headlines)
+
+The extra sample was added after the results for the 3,300 headlines were seen, to narrow the
+intervals. The method above was not changed for it.
 """
+import argparse
 import json
 
 import joblib
@@ -63,14 +68,20 @@ def add_returns(data: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def load_labels() -> pd.DataFrame:
+def load_labels(extra: bool = False) -> pd.DataFrame:
     """All headlines with the three models' labels."""
-    data = pd.read_csv(C.SAMPLE_CSV)
+    data = pd.read_csv(C.EXTRA_CSV if extra else C.SAMPLE_CSV)
     data["day"] = pd.to_datetime(data["date"], utc=True).dt.tz_localize(None).dt.normalize()
-    for name, path in [("qwen", C.LLM_LABELS_CSV), ("finbert", C.FINBERT_LABELS_CSV)]:
+    paths = ([("qwen", C.LLM_LABELS_EXTRA_CSV), ("finbert", C.FINBERT_LABELS_EXTRA_CSV)] if extra
+             else [("qwen", C.LLM_LABELS_CSV), ("finbert", C.FINBERT_LABELS_CSV)])
+    for name, path in paths:
         labels = pd.read_csv(path)[["id", "label"]].rename(columns={"label": name})
         data = data.merge(labels, on="id", validate="one_to_one")
+    if len(data) != (C.N_EXTRA if extra else C.N_TRAIN + C.N_TEST):
+        raise SystemExit("Some headlines have no label from Qwen or FinBERT.")
     model = joblib.load(C.SMALL_MODEL_FILE)
+    if extra:                                   # none of these headlines was used for training
+        return data.assign(small=model.predict(data["title"]))
     train = data["split"] == "train"
     folds = StratifiedKFold(5, shuffle=True, random_state=C.SEED)
     data.loc[train, "small"] = cross_val_predict(model, data.loc[train, "title"], data.loc[train, "qwen"], cv=folds)
@@ -122,7 +133,12 @@ def compare_models(data: pd.DataFrame, returns: pd.Series) -> list[dict]:
 
 
 def main():
-    data = add_returns(load_labels())
+    parser = argparse.ArgumentParser(description="Do the labels predict next-day returns?")
+    parser.add_argument("--extra", action="store_true", help="use the 20,000 extra headlines")
+    args = parser.parse_args()
+    returns_csv, results_json = ((C.RETURNS_EXTRA_CSV, C.RETURN_RESULTS_EXTRA_JSON) if args.extra
+                                 else (C.RETURNS_CSV, C.RETURN_RESULTS_JSON))
+    data = add_returns(load_labels(args.extra))
     usable = data.dropna(subset=["next_excess"]).reset_index(drop=True)
     same = data.dropna(subset=["same_excess"]).reset_index(drop=True)
     print(f"{len(usable):,} of {len(data):,} headlines have a next-day return, "
@@ -136,16 +152,16 @@ def main():
     }
     results = {v: {MODELS[m]: gap(d, m, y, d[day]) for m in MODELS} for v, (d, y, day) in versions.items()}
     pairs = compare_models(usable, cap(usable["next_excess"]))
-    C.RETURN_RESULTS_JSON.write_text(json.dumps({"unit": "percentage points", "results": results,
+    results_json.write_text(json.dumps({"unit": "percentage points", "results": results,
                                                  "model_comparisons": pairs}, indent=2), encoding="utf-8")
-    data.drop(columns=["date", "publisher"]).to_csv(C.RETURNS_CSV, index=False, float_format="%.6f")
+    data.drop(columns=["date", "publisher"]).to_csv(returns_csv, index=False, float_format="%.6f")
 
     for version, by_model in results.items():
         print(f"\n=== {version} (percentage points) ===")
         print(pd.DataFrame(by_model).T.round(3).to_string())
     print("\n=== Difference in gap between models ===")
     print(pd.DataFrame(pairs).round(3).to_string(index=False))
-    print(f"\nSaved {C.RETURNS_CSV.name} and {C.RETURN_RESULTS_JSON.name}")
+    print(f"\nSaved {returns_csv.name} and {results_json.name}")
 
 
 if __name__ == "__main__":

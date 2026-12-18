@@ -1,6 +1,6 @@
 # Results so far
 
-Last updated 17 December 2026. Every number comes from the files listed at the bottom.
+Last updated 18 December 2026. Every number comes from the files listed at the bottom.
 
 ## Accuracy against the 300 hand labels
 
@@ -56,6 +56,36 @@ points, with 95% intervals. The method was fixed before any result was seen (see
   time of day is unknown, and some headlines simply report a price move that already happened.
 - The small model labelled each training headline with a version not trained on it.
 
+## Larger test: 20,000 new headlines
+
+Added after the 3,300 results were seen, to narrow the intervals. Same method, unchanged; same model
+versions and settings. None of the headlines was used to train or check any model. 19,799 have a
+next-day price, on 1,259 trading days.
+
+| | Qwen3 8B | Small model | FinBERT |
+|---|---|---|---|
+| **Next trading day, open to close, minus SPY** | -0.03 [-0.19, 0.13] | 0.09 [-0.09, 0.26] | 0.07 [-0.07, 0.21] |
+| p-value | 0.72 | 0.33 | 0.31 |
+| Check: returns not capped | -0.06 [-0.25, 0.12] | 0.06 [-0.13, 0.26] | 0.05 [-0.12, 0.21] |
+| Check: SPY not subtracted | -0.02 [-0.19, 0.15] | 0.09 [-0.09, 0.27] | 0.09 [-0.06, 0.23] |
+| Headline's own day (not a prediction) | 4.14 [3.86, 4.42] | 3.43 [3.14, 3.73] | 2.72 [2.47, 2.97] |
+
+Differences in gap between models (95% interval, resampling trading days): Qwen - small model
+-0.12 [-0.26, 0.02]; Qwen - FinBERT -0.10 [-0.25, 0.04]; small model - FinBERT 0.02 [-0.16, 0.19].
+
+- The first result is confirmed: no model's labels predict next-day returns, and now gaps larger
+  than about 0.2-0.26 points can be ruled out.
+- On the headline's own day, the ranking matches accuracy: Qwen's labels separate the returns most
+  clearly, then the small model, then FinBERT.
+- Qwen labelled the 20,000 at 204 ms per headline (68 minutes in total).
+
+## Reproducibility of the Qwen labels
+
+Rerunning Qwen on the 300 test headlines with the same model, settings and prompt reproduced 295 of
+300 labels (98.3%); two reruns agreed with each other exactly. Accuracy changed from 75.0% to 74.7%.
+The changed headlines were mostly mixed earnings news ("EPS beats, sales miss"). With Ollama
+0.40.23, 297 of 300 matched. All reported labels come from Ollama 0.40.22. See `llm_rerun_check.json`.
+
 ## Where the models go wrong
 
 - **Qwen is too cautious.** 39 of 97 positive and 13 of 52 negative headlines were called neutral.
@@ -99,5 +129,9 @@ then added. Second trial, same headlines: 42 of 50 (84%, kappa 0.74).
 | `small_model_labels.csv`, `small_model_info.json`, `small_model.joblib` | Its test labels; settings, training scores and top words; the model itself |
 | `finbert_labels.csv`, `finbert_info.json` | FinBERT's 3,300 labels; model version and speed |
 | `returns_by_headline.csv`, `return_results.json` | Labels and returns for every headline; all return results |
+| `sample_extra.csv` | The 20,000 extra headlines |
+| `llm_labels_extra.csv`, `finbert_labels_extra.csv` | Qwen's and FinBERT's labels for them |
+| `returns_by_headline_extra.csv`, `return_results_extra.json` | Returns and results for the extra sample |
+| `llm_rerun_check.json` | Reruns of Qwen on the 300 test headlines |
 | `relabel_50.xlsx`, `relabel_agreement.json` | Second round of hand labels; agreement with the first |
 | `llm_trial_1.xlsx`, `llm_trial.xlsx` | First trial with the author's labels; second trial |

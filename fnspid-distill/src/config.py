@@ -61,3 +61,11 @@ MAX_GAP_DAYS = 5                  # drop a headline if the next price is further
 CAP = 0.005                       # cap returns at the 0.5th and 99.5th percentiles
 RETURNS_CSV = OUT_DIR / "returns_by_headline.csv"
 RETURN_RESULTS_JSON = OUT_DIR / "return_results.json"
+
+# --- Extra sample for the returns test (step 6) ---
+N_EXTRA = 20_000                  # new headlines, none of them among the 3,300
+EXTRA_CSV = OUT_DIR / "sample_extra.csv"
+LLM_LABELS_EXTRA_CSV = OUT_DIR / "llm_labels_extra.csv"
+FINBERT_LABELS_EXTRA_CSV = OUT_DIR / "finbert_labels_extra.csv"
+RETURNS_EXTRA_CSV = OUT_DIR / "returns_by_headline_extra.csv"
+RETURN_RESULTS_EXTRA_JSON = OUT_DIR / "return_results_extra.json"

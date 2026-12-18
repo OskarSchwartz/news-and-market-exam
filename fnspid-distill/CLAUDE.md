@@ -43,11 +43,13 @@ Last updated 17 December 2026. Results and where they are stored: see RESULTS.md
 - [x] Step 3: all 3,300 headlines labelled by Qwen. The prompt is final
 - [x] Step 4: TF-IDF + logistic regression, FinBERT, and scoring against the hand labels
 - [x] Step 5: next-day returns on the 3,300 headlines: no predictive power found. Prices are in
-  `D:\fnspid\full_history`. Optional: repeat unchanged on about 20,000 new headlines
-  (needs `candidates.csv.gz`)
+  `D:\fnspid\full_history`. Repeated on 20,000 new headlines
+  (step 6): still no predictive power; gaps above about 0.2 points ruled out
 - [ ] Paper
 
 ## Warnings
+- Ollama must stay at 0.40.22 if Qwen is rerun (it auto-updates on restart). Qwen labels are not
+  exactly reproducible: 98.3% match on rerun.
 - Do not change the hand labels or the prompt: the test results have been seen.
 - Ollama is in `D:\Ollama`, models in `D:\ollama-models`. C: is nearly full, so put price data on D:.
 - Do not rerun `02_make_labelling_sheet.py`: it overwrites the hand labels.
