@@ -2,6 +2,8 @@
 
 Notes for continuing this project on another computer or in a new AI session.
 Last updated 18 December 2026. Results and where they are stored: see RESULTS.md.
+**Start here on 19-20 December: NEXT_STEPS.md** (the plan for finishing the paper). The student
+is ill and tired: give one step at a time, keep replies short, and do not write the paper for them.
 
 ## The project
 - Exam in DS821/DSK822 News and Market Sentiment Analytics, data source C (FNSPID), idea "Distillation".

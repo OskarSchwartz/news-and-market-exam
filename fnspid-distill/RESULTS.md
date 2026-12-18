@@ -52,6 +52,27 @@ processor (65 W) alone. Qwen used 281 input and 7 output tokens per headline on 
 
 Figures for the paper: `figures/fig_return_gap.png` and `figures/fig_accuracy_speed.png`.
 
+## Extra check: do the hand labels line up with returns? (300 test headlines)
+
+Added after the main results (`src/12_hand_label_returns.py`, `hand_label_returns.json`).
+Same method as the returns test below. Gap in percentage points, 95% CI.
+
+| Labels | Headline's own day | Next day |
+|---|---|---|
+| Hand labels | 3.1 [0.8, 5.4] | -1.2 [-2.5, 0.0] |
+| Qwen3 8B | 2.7 [0.3, 5.1] | -0.9 [-2.4, 0.6] |
+| Small model | 3.7 [1.3, 6.1] | -1.4 [-3.2, 0.3] |
+| FinBERT | 2.9 [0.6, 5.1] | -0.8 [-2.1, 0.6] |
+
+- The hand labels track the market on the headline's day as well as the models do: outside
+  evidence that they capture real good and bad news. 300 headlines are too few to rank anyone.
+- Hand "positive" averaged +2.5% that day, but hand "negative" (-0.65%) barely differs from
+  neutral (-0.50%): the positive labels carry most of the signal.
+- Where the author said positive and Qwen said neutral (39 headlines), the stock rose about 2.0%
+  that day, so the market mostly sides with the author there.
+- The negative next-day gaps on 300 headlines are noise from a small sample (negative headlines
+  bounced back); the 3,300 and 20,000 samples show no next-day gap.
+
 ## Do the labels predict next-day returns?
 
 Average return after positive minus average return after negative headlines ("gap"), in percentage
