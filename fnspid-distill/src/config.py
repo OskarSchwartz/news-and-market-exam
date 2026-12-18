@@ -7,6 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
 NEWS_CSV = RAW_DIR / "All_external.csv"          # 5.7 GB, 2009 to mid-2020
 PRICE_DIR = RAW_DIR / "full_history"           # unzipped full_history.zip, one CSV per ticker
+if not PRICE_DIR.exists():                     # kept on another drive on the home PC
+    PRICE_DIR = Path("D:/fnspid/full_history")
 
 # --- Outputs ---
 OUT_DIR = ROOT / "data" / "processed"
@@ -52,3 +54,10 @@ N_BOOTSTRAP = 10_000
 RELABEL_XLSX = OUT_DIR / "relabel_50.xlsx"
 N_RELABEL = 50
 RELABEL_JSON = OUT_DIR / "relabel_agreement.json"
+
+# --- Next-day returns (step 5) ---
+MARKET_TICKER = "SPY"             # S&P 500 fund, subtracted from every return
+MAX_GAP_DAYS = 5                  # drop a headline if the next price is further away than this
+CAP = 0.005                       # cap returns at the 0.5th and 99.5th percentiles
+RETURNS_CSV = OUT_DIR / "returns_by_headline.csv"
+RETURN_RESULTS_JSON = OUT_DIR / "return_results.json"

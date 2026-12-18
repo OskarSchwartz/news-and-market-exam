@@ -36,6 +36,26 @@ FinBERT cannot be told apart with 300 headlines, which does not prove that they 
 | FinBERT | 30 | 34 | processor |
 | Small model | 0.9 | 0.04 | processor |
 
+## Do the labels predict next-day returns?
+
+Average return after positive minus average return after negative headlines ("gap"), in percentage
+points, with 95% intervals. The method was fixed before any result was seen (see the top of
+`src/09_next_day_returns.py`). 3,267 of 3,300 headlines have a next-day price, on 1,116 trading days.
+
+| | Qwen3 8B | Small model | FinBERT |
+|---|---|---|---|
+| **Next trading day, open to close, minus SPY** | 0.06 [-0.33, 0.45] | 0.05 [-0.39, 0.49] | 0.15 [-0.20, 0.50] |
+| p-value | 0.77 | 0.83 | 0.41 |
+| Check: returns not capped | 0.21 [-0.26, 0.67] | 0.20 [-0.32, 0.73] | 0.29 [-0.12, 0.71] |
+| Check: SPY not subtracted | 0.05 [-0.35, 0.45] | 0.02 [-0.43, 0.47] | 0.12 [-0.24, 0.48] |
+| Headline's own day (not a prediction) | 4.06 [3.37, 4.75] | 3.46 [2.73, 4.19] | 2.60 [1.95, 3.24] |
+
+- No model's labels predict next-day returns in this sample, and no model is better than another.
+- This does not show that the effect is zero: gaps of up to roughly 0.5 points are not ruled out.
+- The own-day row shows that headlines and prices are matched correctly. It cannot be traded on: the
+  time of day is unknown, and some headlines simply report a price move that already happened.
+- The small model labelled each training headline with a version not trained on it.
+
 ## Where the models go wrong
 
 - **Qwen is too cautious.** 39 of 97 positive and 13 of 52 negative headlines were called neutral.
@@ -78,5 +98,6 @@ then added. Second trial, same headlines: 42 of 50 (84%, kappa 0.74).
 | `llm_labels.csv`, `llm_run_info.json` | Qwen's 3,300 labels; model version, settings and prompt |
 | `small_model_labels.csv`, `small_model_info.json`, `small_model.joblib` | Its test labels; settings, training scores and top words; the model itself |
 | `finbert_labels.csv`, `finbert_info.json` | FinBERT's 3,300 labels; model version and speed |
+| `returns_by_headline.csv`, `return_results.json` | Labels and returns for every headline; all return results |
 | `relabel_50.xlsx`, `relabel_agreement.json` | Second round of hand labels; agreement with the first |
 | `llm_trial_1.xlsx`, `llm_trial.xlsx` | First trial with the author's labels; second trial |

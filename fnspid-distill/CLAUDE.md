@@ -42,7 +42,9 @@ Last updated 17 December 2026. Results and where they are stored: see RESULTS.md
 - [x] Step 2: 300 test headlines labelled by hand
 - [x] Step 3: all 3,300 headlines labelled by Qwen. The prompt is final
 - [x] Step 4: TF-IDF + logistic regression, FinBERT, and scoring against the hand labels
-- [ ] Step 5: returns (needs `data/raw/full_history`; `candidates.csv.gz` is the pool for a larger test)
+- [x] Step 5: next-day returns on the 3,300 headlines: no predictive power found. Prices are in
+  `D:\fnspid\full_history`. Optional: repeat unchanged on about 20,000 new headlines
+  (needs `candidates.csv.gz`)
 - [ ] Paper
 
 ## Warnings

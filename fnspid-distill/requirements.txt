@@ -4,3 +4,4 @@ openpyxl
 scikit-learn==1.10.0
 torch==2.14.1            # GPU build: pip install torch --index-url https://download.pytorch.org/whl/cu130
 transformers==5.27.1
+statsmodels==0.15.0

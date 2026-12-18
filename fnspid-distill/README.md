@@ -32,7 +32,7 @@ Results are summarised in [RESULTS.md](RESULTS.md).
 | 4b | `src/05_label_with_finbert.py` | `finbert_labels.csv`, `finbert_info.json` |
 | 4c | `src/06_score_models.py` (all models against the hand labels) | `scores_test.csv`, `scores_test_details.json`, `test_predictions.csv` |
 | 4d | `src/07_make_relabel_sheet.py`, `src/08_relabel_agreement.py` (consistency of the hand labels) | `relabel_50.xlsx`, `relabel_agreement.json` |
-| 5 | Next-day return regressions *(day 4)* | |
+| 5 | `src/09_next_day_returns.py` | `returns_by_headline.csv`, `return_results.json` |
 
 Run scripts from the `src/` folder, for example `cd src && python 01_sample_headlines.py`.
 All settings (years, sample sizes, seed) are in `src/config.py`.
