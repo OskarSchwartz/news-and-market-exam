@@ -1,7 +1,7 @@
 # Project notes and handoff
 
 Notes for continuing this project on another computer or in a new AI session.
-Last updated 17 December 2026. Results and where they are stored: see RESULTS.md.
+Last updated 18 December 2026. Results and where they are stored: see RESULTS.md.
 
 ## The project
 - Exam in DS821/DSK822 News and Market Sentiment Analytics, data source C (FNSPID), idea "Distillation".
@@ -45,7 +45,18 @@ Last updated 17 December 2026. Results and where they are stored: see RESULTS.md
 - [x] Step 5: next-day returns on the 3,300 headlines: no predictive power found. Prices are in
   `D:\fnspid\full_history`. Repeated on 20,000 new headlines
   (step 6): still no predictive power; gaps above about 0.2 points ruled out
-- [ ] Paper
+- [x] Step 7: figures and the speed-and-cost table in `figures/` (`src/11_make_figures.py`)
+- [ ] Paper: the student is drafting it (Word). AI checks text against RESULTS.md; it must not
+  write the paper for the student. Still to do: fill Results, Discussion, Conclusion, references,
+  appendix with the prompt; fix "train an LLM" wording; add GitHub link, name and SDU email.
+
+## Working from the laptop (from 19 December 2026)
+- Everything needed for the paper is in git: results, figures, labels, code.
+- Not in git and not needed for the paper: raw FNSPID files, price files (`D:\fnspid`),
+  `candidates.csv.gz`, Ollama and Qwen. Reruns of steps 1-6 only work on the home PC.
+- Laptop setup: `git clone`, `git checkout labelling-and-models`, then in `fnspid-distill`:
+  `python -m venv .venv`, `.venv\Scripts\pip install pandas numpy matplotlib openpyxl`
+  (enough for step 7; torch and transformers are not needed).
 
 ## Warnings
 - Ollama must stay at 0.40.22 if Qwen is rerun (it auto-updates on restart). Qwen labels are not

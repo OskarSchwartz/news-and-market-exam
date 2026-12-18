@@ -34,6 +34,7 @@ Results are summarised in [RESULTS.md](RESULTS.md).
 | 4d | `src/07_make_relabel_sheet.py`, `src/08_relabel_agreement.py` (consistency of the hand labels) | `relabel_50.xlsx`, `relabel_agreement.json` |
 | 5 | `src/09_next_day_returns.py` | `returns_by_headline.csv`, `return_results.json` |
 | 6 | `src/10_draw_extra_sample.py`, then `03_label_with_llm.py --extra`, `05_label_with_finbert.py --extra`, `09_next_day_returns.py --extra` | `sample_extra.csv`, `*_extra.csv`, `return_results_extra.json` |
+| 7 | `src/11_make_figures.py` (only reads saved results, so it runs on any computer) | `figures/fig_return_gap.png`, `figures/fig_accuracy_speed.png`, `figures/table_speed_cost.md` |
 
 Run scripts from the `src/` folder, for example `cd src && python 01_sample_headlines.py`.
 All settings (years, sample sizes, seed) are in `src/config.py`.

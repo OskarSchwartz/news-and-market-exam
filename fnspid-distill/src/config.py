@@ -16,6 +16,8 @@ CANDIDATES_CSV = OUT_DIR / "candidates.csv.gz"
 SAMPLE_CSV = OUT_DIR / "sample_all.csv"           # train + test, with split column
 TEST_SHEET_XLSX = OUT_DIR / "hand_labels_test.xlsx"
 
+FIG_DIR = ROOT / "figures"                         # figures and tables for the paper (step 11)
+
 # --- Sampling design ---
 SEED = 42
 YEAR_MIN, YEAR_MAX = 2015, 2019   # pre-COVID, well-covered years, clear of the 2020 file switch

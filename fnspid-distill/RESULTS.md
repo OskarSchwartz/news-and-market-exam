@@ -36,6 +36,22 @@ FinBERT cannot be told apart with 300 headlines, which does not prove that they 
 | FinBERT | 30 | 34 | processor |
 | Small model | 0.9 | 0.04 | processor |
 
+## Speed and cost per million headlines
+
+Fastest way each model runs on the home PC. Made by `src/11_make_figures.py` and saved as
+`figures/table_speed_cost.md`. Energy is an upper bound for the graphics card (115 W) or
+processor (65 W) alone. Qwen used 281 input and 7 output tokens per headline on average, so
+281M and 7M tokens per million headlines; multiply by an API's price per token to compare.
+
+| Model | Runs on | Hours per 1M headlines | kWh per 1M (upper bound) |
+|---|---|---|---|
+| Qwen3 8B | graphics card, one at a time | 56.5 | 6.5 |
+| FinBERT | graphics card, batches | 0.38 | 0.044 |
+| FinBERT | processor, batches | 9.3 | 0.61 |
+| Small model | processor, batches | 0.01 | 0.001 |
+
+Figures for the paper: `figures/fig_return_gap.png` and `figures/fig_accuracy_speed.png`.
+
 ## Do the labels predict next-day returns?
 
 Average return after positive minus average return after negative headlines ("gap"), in percentage
