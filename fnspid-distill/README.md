@@ -1,6 +1,8 @@
 # Distilling LLM news sentiment into a small model (FNSPID)
 
-Exam project, DS821/DSK822 News and Market Sentiment Analytics, data source C, idea "Distillation".
+This repository is the exam project for DS821/DSK822 in the News and Market Sentiment Analytics, using data source C, picking the idea "Distillation".
+
+The goal of the project is to answer the following research question:
 
 **Question:** Can a small, fast model trained on LLM labels match the LLM (and beat FinBERT) on
 headline sentiment, and does any of them predict next-day returns?
