@@ -23,13 +23,20 @@ Only `All_external.csv` is needed: the sample is 2015-2019, so the 23 GB 2020-20
 
 ## Pipeline
 
+Results are summarised in [RESULTS.md](RESULTS.md).
+
 | Step | Script | Output |
 |---|---|---|
 | 1 | `src/01_sample_headlines.py` | `data/processed/sample_all.csv` (3,000 train + 300 test headlines) |
 | 2 | `src/02_make_labelling_sheet.py` | `data/processed/hand_labels_test.xlsx` (you fill in the labels) |
 | 3 | `src/03_label_with_llm.py` (`--trial 50`, then `--full`; needs [Ollama](https://ollama.com) and `ollama pull qwen3:8b`) | `data/processed/llm_labels.csv`, `llm_run_info.json` |
-| 4 | FinBERT + small model *(days 2-3)* | |
-| 5 | Next-day return regressions *(day 4)* | |
+| 4a | `src/04_train_small_model.py` (TF-IDF + logistic regression, trained on the LLM labels) | `small_model.joblib`, `small_model_labels.csv`, `small_model_info.json` in `data/processed/` |
+| 4b | `src/05_label_with_finbert.py` | `finbert_labels.csv`, `finbert_info.json` |
+| 4c | `src/06_score_models.py` (all models against the hand labels) | `scores_test.csv`, `scores_test_details.json`, `test_predictions.csv` |
+| 4d | `src/07_make_relabel_sheet.py`, `src/08_relabel_agreement.py` (consistency of the hand labels) | `relabel_50.xlsx`, `relabel_agreement.json` |
+| 5 | `src/09_next_day_returns.py` | `returns_by_headline.csv`, `return_results.json` |
+| 6 | `src/10_draw_extra_sample.py`, then `03_label_with_llm.py --extra`, `05_label_with_finbert.py --extra`, `09_next_day_returns.py --extra` | `sample_extra.csv`, `*_extra.csv`, `return_results_extra.json` |
+| 7 | `src/11_make_figures.py` (only reads saved results, so it runs on any computer) | `figures/fig_return_gap.png`, `figures/fig_accuracy_speed.png`, `figures/table_speed_cost.md` |
 
 Run scripts from the `src/` folder, for example `cd src && python 01_sample_headlines.py`.
 All settings (years, sample sizes, seed) are in `src/config.py`.

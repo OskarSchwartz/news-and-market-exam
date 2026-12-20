@@ -1,0 +1,81 @@
+{
+  "sklearn_version": "1.10.0",
+  "settings": {
+    "clf__alpha": 0.03,
+    "clf__class_weight": "balanced",
+    "tfidf__min_df": 1,
+    "tfidf__ngram_range": [
+      1,
+      2
+    ],
+    "tfidf__preprocessor": "mark_moves"
+  },
+  "n_features": 24019,
+  "agreement_with_llm_nested_cv": {
+    "accuracy": 0.794,
+    "macro_f1": 0.7523080352156585,
+    "kappa": 0.625758474935507,
+    "f1_by_label": {
+      "positive": 0.7052932761087267,
+      "neutral": 0.8526834611171961,
+      "negative": 0.6989473684210527
+    }
+  },
+  "always_neutral_baseline": {
+    "accuracy": 0.5970000000000001,
+    "macro_f1": 0.24921720970362454
+  },
+  "best_cv_macro_f1_by_cleanup": {
+    "mark_moves": 0.7598823827376344,
+    "plain lowercase": 0.7462399618629736
+  },
+  "seconds_per_headline": {
+    "one_at_a_time": 0.0008556666666663659,
+    "batch": 3.756468333328181e-05
+  },
+  "model_size_mb": 1.168717,
+  "top_words": {
+    "negative": [
+      "downgrades",
+      "misses",
+      "down",
+      "num misses",
+      "pctdown",
+      "down num",
+      "lowers",
+      "loss",
+      "downgraded",
+      "misses on",
+      "lower",
+      "rogers beats"
+    ],
+    "neutral": [
+      "inline",
+      "num num",
+      "call",
+      "rockwell reports",
+      "bancfirst misses",
+      "globalstar reports",
+      "globalstar",
+      "in",
+      "cfo",
+      "for num",
+      "offering",
+      "but"
+    ],
+    "positive": [
+      "buy",
+      "upgrades",
+      "up num",
+      "upgraded",
+      "raises",
+      "higher",
+      "pctup",
+      "fda",
+      "outperform",
+      "up",
+      "beat",
+      "beats"
+    ]
+  }
+}

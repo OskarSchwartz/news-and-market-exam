@@ -1,0 +1,5 @@
+model,runs_on,accuracy_pct,ms_per_headline,hours_per_million,kwh_per_million_upper_bound,input_tokens_per_million,output_tokens_per_million,model_size
+Qwen3 8B,"GPU, one at a time",75.0,203.455,56.52,6.499,281.0,7.0,5.2 GB
+FinBERT,"GPU, batches",68.3,1.364,0.38,0.044,,,0.4 GB
+FinBERT,"CPU, batches",68.3,33.643,9.35,0.607,,,0.4 GB
+Small model,"CPU, batches",70.3,0.038,0.01,0.001,,,1.2 MB

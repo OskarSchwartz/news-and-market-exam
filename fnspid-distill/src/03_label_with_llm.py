@@ -9,6 +9,8 @@ Trial (training headlines only, for checking and improving the prompt):
     python 03_label_with_llm.py --trial 50
 Full run (all 3,300 headlines; run the same command again to resume):
     python 03_label_with_llm.py --full
+Extra sample for the returns test (step 6; must use exactly the same setup as the full run):
+    python 03_label_with_llm.py --extra
 
 The full run stores its model version, settings and prompt in llm_run_info.json and
 refuses to resume if any of them changed, so the labels can never be a mix of setups.
@@ -102,41 +104,52 @@ def run_trial(n: int) -> None:
     print(f"Saved {C.LLM_TRIAL_XLSX}")
 
 
-def run_full() -> None:
-    """Label every headline in the sample, saving after each one."""
+def same_setup(info: dict) -> bool:
+    """True if the model, settings and prompt are those stored by the first full run."""
+    return C.LLM_INFO_JSON.exists() and json.loads(C.LLM_INFO_JSON.read_text(encoding="utf-8")) == info
+
+
+def run_full(sample_csv=C.SAMPLE_CSV, labels_csv=C.LLM_LABELS_CSV) -> None:
+    """Label every headline in a sample, saving after each one."""
     info = run_info()
-    sample = pd.read_csv(C.SAMPLE_CSV)
+    sample = pd.read_csv(sample_csv)
     done = set()
-    if C.LLM_LABELS_CSV.exists():
-        if not C.LLM_INFO_JSON.exists() or json.loads(C.LLM_INFO_JSON.read_text(encoding="utf-8")) != info:
-            raise SystemExit("The model, settings or prompt changed since the last run. Move "
-                             f"{C.LLM_LABELS_CSV.name} somewhere else to start again.")
-        done = set(pd.read_csv(C.LLM_LABELS_CSV)["id"])
+    if labels_csv.exists() or labels_csv != C.LLM_LABELS_CSV:
+        if not same_setup(info):
+            raise SystemExit("The model, settings or prompt differ from the first full run "
+                             f"(see {C.LLM_INFO_JSON.name}). Labels would not be comparable.")
+        if labels_csv.exists():
+            done = set(pd.read_csv(labels_csv)["id"])
     else:
         C.LLM_INFO_JSON.write_text(json.dumps(info, indent=2), encoding="utf-8")
-        with open(C.LLM_LABELS_CSV, "w", newline="", encoding="utf-8") as f:
+    if not labels_csv.exists():
+        with open(labels_csv, "w", newline="", encoding="utf-8") as f:
             csv.DictWriter(f, FIELDS).writeheader()
 
     todo = sample[~sample["id"].isin(done)]
     print(f"{len(done):,} already labelled, {len(todo):,} to go")
     if len(todo):
         warm_up()
-    with open(C.LLM_LABELS_CSV, "a", newline="", encoding="utf-8") as f:
+    with open(labels_csv, "a", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, FIELDS)
         for i, r in enumerate(todo.itertuples(), 1):
             writer.writerow({"id": r.id, **label_one(r.ticker, r.title)})
             f.flush()
             if i % 100 == 0:
                 print(f"  {i:,} / {len(todo):,}")
+                # Ollama updates itself on restart. Stop rather than mix labels from two versions.
+                if ollama("/api/version")["version"] != info["ollama_version"]:
+                    raise SystemExit("Ollama's version changed during the run. Labels so far are kept; "
+                                     "reinstall the version in llm_run_info.json, then resume.")
 
     # Accuracy is deliberately not shown here: it belongs in the evaluation step.
-    out = pd.read_csv(C.LLM_LABELS_CSV)
+    out = pd.read_csv(labels_csv)
     print("\n=== For the paper ===")
     print(out["label"].value_counts().to_string())
     print(f"Seconds per 1,000 headlines: {out['seconds'].mean() * 1000:.0f}")
     print(f"Tokens per 1,000 headlines: {out['prompt_tokens'].mean() * 1000:.0f} in, "
           f"{out['output_tokens'].mean() * 1000:.0f} out")
-    print(f"Saved {C.LLM_LABELS_CSV}")
+    print(f"Saved {labels_csv}")
 
 
 def main():
@@ -145,9 +158,12 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--trial", type=int, metavar="N", help="label N training headlines for checking")
     mode.add_argument("--full", action="store_true", help="label the whole sample")
+    mode.add_argument("--extra", action="store_true", help="label the extra sample for the returns test")
     args = parser.parse_args()
     if args.full:
         run_full()
+    elif args.extra:
+        run_full(C.EXTRA_CSV, C.LLM_LABELS_EXTRA_CSV)
     else:
         run_trial(args.trial)
 

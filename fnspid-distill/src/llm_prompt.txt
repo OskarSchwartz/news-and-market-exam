@@ -10,5 +10,6 @@ Rules:
 - Judge only the headline. Do not use anything you know about what happened to the company.
 - If torn between neutral and a direction, choose neutral.
 - Headlines reporting a price move ("X shares up 5%") follow the reported move.
+- If this company is acquiring another company or business, choose neutral unless the headline itself says it is clearly good or bad news.
 
 Answer with the label only.

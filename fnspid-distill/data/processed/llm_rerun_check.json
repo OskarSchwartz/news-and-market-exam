@@ -1,0 +1,17 @@
+{
+  "ollama_version": "0.40.22",
+  "n": 300,
+  "original_run": {
+    "accuracy": 0.75
+  },
+  "rerun_1": {
+    "same_as_original": 295,
+    "accuracy": 0.7466666666666667
+  },
+  "rerun_2": {
+    "same_as_original": 295,
+    "accuracy": 0.7466666666666667
+  },
+  "reruns_identical_to_each_other": 300,
+  "note": "Earlier the same day: 295/300 with 0.40.22 and 297/300 with 0.40.23 matched the original run."
+}

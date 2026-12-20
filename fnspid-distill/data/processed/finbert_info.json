@@ -1,0 +1,18 @@
+{
+  "model": "ProsusAI/finbert",
+  "revision": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+  "torch_version": "2.14.1+cu130",
+  "transformers_version": "5.27.1",
+  "device_for_labels": "NVIDIA GeForce RTX 4060",
+  "parameters": 109484547,
+  "seconds_per_headline": {
+    "cpu": {
+      "one_at_a_time": 0.029722011000000444,
+      "batch": 0.03364265866666756
+    },
+    "gpu": {
+      "one_at_a_time": 0.009138836666667581,
+      "batch": 0.0013641716666643333
+    }
+  }
+}
