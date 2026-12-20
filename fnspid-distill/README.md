@@ -55,8 +55,3 @@ All settings (years, sample sizes, seed) are in `src/config.py`.
   hand; with 300 items a 95 % confidence interval on accuracy is about ±5 percentage points.
 - **Test set labelled blind:** the sheet shows only the headline and ticker, with no date,
   no prices and no model labels.
-
-## Use of generative AI
-
-Code scaffolding was written with Claude (Anthropic) and checked and run by the author.
-*(Expand this in the paper as SDU requires.)*
